@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes, viewport-fit=cover">
+    <meta name="robots" content="index, follow">
+    <title>Lumi AI — Login & Register</title>
+    
+    <meta name="application-name" content="Lumi AI">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Lumi AI">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <link rel="icon" type="image/png" href="images/lumi.png">
+    <link rel="apple-touch-icon" href="images/lumi.png">
+    <link rel="apple-touch-icon" sizes="1080x1080" href="images/lumi.png">
+    <link rel="apple-touch-icon" sizes="1080x1080" href="images/lumi-2.png">
+    <link rel="manifest" href="js/manifest.json">
+    
+    <meta name="description" content="Lumi AI - Advanced AI research and creative assistant. Login or register to access your personal AI workspace.">
+    <meta name="keywords" content="Lumi AI, Luminux XD, AI Assistant, Login, Register, Ai agent, Thembeni Manganye,lumi ai, Luminux Xd,luminux xd, AI">
+    <meta name="author" content="Thembeni Manganye">
+    <meta name="theme-color" content="#030712">
+    
+    <meta property="og:title" content="Lumi AI">
+    <meta property="og:description" content="Login or register to access Lumi AI.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lumi-ai.netlify.app">
+    <meta property="og:image" content="https://lumi-ai.netlify.app/images/lumi.png">
+    
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"></noscript>
+    
+    <link rel="stylesheet" href="lumi.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        (function() {
+            emailjs.init({ publicKey: "TOSi8bb7C-kQ-wF4d" });
+        })();
+    </script>
+    
+    <script>
+        window.SUPABASE_URL = 'https://zvmubhpwcstmqtqbhetz.supabase.co';
+        window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp2bXViaHB3Y3N0bXF0cWJoZXR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2Mjk1MTcsImV4cCI6MjA5MDIwNTUxN30.WjFtg_qt1HWY0wtC-_ATLV4WSXbZXrfrAqJxLm0QlQE';
+        window.OPENROUTER_KEY = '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';
+    </script>
+
+    <script src="js/lumi-membership.js"></script>
+   
+    
+    <style>
+        .auth-body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100dvh;
+            padding: 16px;
+            background: var(--bg, #030712);
+            position: relative;
+            overflow: hidden;
+        }
+        .auth-bg {
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37, 99, 235, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(124, 58, 237, 0.1), transparent);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .auth-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+            background: rgba(10, 15, 28, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        /* Circular logo image */
+        .auth-logo-img {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(37, 99, 235, 0.3);
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.15);
+            background: rgba(37, 99, 235, 0.05);
+        }
+        .auth-logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .auth-logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin: 0 0 4px;
+        }
+        .auth-logo p {
+            font-size: 12px;
+            color: #64748b;
+            margin: 0;
+        }
+        .auth-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 4px;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: #64748b;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        .auth-tab.active {
+            background: rgba(37, 99, 235, 0.15);
+            color: #60a5fa;
+        }
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .auth-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            color: #f1f5f9;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+        }
+        .auth-input:focus {
+            outline: none;
+            border-color: rgba(37, 99, 235, 0.5);
+        }
+        .auth-input::placeholder {
+            color: #475569;
+        }
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            font-family: inherit;
+            margin-top: 4px;
+        }
+        .auth-btn:hover {
+            opacity: 0.9;
+        }
+        .auth-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .auth-link {
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+            margin: 12px 0 0;
+        }
+        .auth-link button {
+            background: none;
+            border: none;
+            color: #60a5fa;
+            cursor: pointer;
+            font-size: 13px;
+            padding: 0;
+        }
+        .auth-link button:hover {
+            text-decoration: underline;
+        }
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 16px 0;
+            color: #475569;
+            font-size: 12px;
+        }
+        .auth-divider::before, .auth-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .auth-guest {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 12px;
+            background: rgba(251, 191, 36, 0.05);
+            color: #fbbf24;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: inherit;
+        }
+        .auth-guest:hover {
+            background: rgba(251, 191, 36, 0.1);
+        }
+        .auth-msg {
+            text-align: center;
+            font-size: 13px;
+            min-height: 20px;
+            margin-top: 12px;
+        }
+        .auth-msg.error { color: #ef4444; }
+        .auth-msg.success { color: #22c55e; }
+        
+        .forgot-card {
+            display: none;
+        }
+        .forgot-card.active {
+            display: block;
+        }
+        .forgot-back {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            color: #64748b;
+            font-size: 14px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .forgot-back:hover {
+            color: #94a3b8;
+        }
+        .forgot-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin: 0 0 4px;
+        }
+        .forgot-subtitle {
+            font-size: 13px;
+            color: #64748b;
+            margin: 0 0 20px;
+        }
+        .forgot-info {
+            background: rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(37, 99, 235, 0.15);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 12px;
+            color: #60a5fa;
+            margin-bottom: 16px;
+        }
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 11px;
+            color: #475569;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 480px) {
+            .auth-body {
+                padding: 12px;
+                align-items: flex-start;
+                padding-top: 24px;
+            }
+            .auth-card {
+                padding: 20px;
+            }
+            .auth-logo-img {
+                width: 64px;
+                height: 64px;
+            }
+        }
+    </style>
+</head>
+<body class="auth-body">
+    <div class="auth-bg"></div>
+
+    <!-- Main Auth Card -->
+    <div class="auth-card" id="authCard">
+        <div class="auth-logo">
+            <div class="auth-logo-img">
+                <img src="https://lumi-ai.netlify.app/images/lumi.png" alt="Lumi AI Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:28px;font-weight:700;color:#60a5fa;\'>L</span>';">
+            </div>
+            <h1>Lumi AI</h1>
+            <p>Luminux XD v6.0.6M</p>
+        </div>
+        
+        <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchTab('login')">Login</button>
+            <button class="auth-tab" onclick="switchTab('signup')">Sign Up</button>
+        </div>
+        
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form" onsubmit="return false;">
+            <input type="text" id="loginIdentifier" class="auth-input" placeholder="Username or Email" required autocomplete="username">
+            <input type="password" id="loginPassword" class="auth-input" placeholder="Password" required autocomplete="current-password">
+            <div class="auth-link" style="text-align: right; margin: -4px 0 4px;">
+                <button type="button" onclick="showForgot()">Forgot password?</button>
+            </div>
+            <button type="submit" class="auth-btn" id="loginBtn" onclick="doLogin(event)">Login</button>
+        </form>
+        
+        <!-- Signup Form -->
+        <form id="signupForm" class="auth-form" style="display: none;" onsubmit="return false;">
+            <input type="text" id="signupFullName" class="auth-input" placeholder="Full Name" required autocomplete="name">
+            <input type="email" id="signupEmail" class="auth-input" placeholder="Email" required autocomplete="email">
+            <input type="text" id="signupUsername" class="auth-input" placeholder="Username" required autocomplete="username">
+            <input type="password" id="signupPassword" class="auth-input" placeholder="Password" required autocomplete="new-password">
+            <input type="password" id="signupConfirmPassword" class="auth-input" placeholder="Confirm Password" required autocomplete="new-password">
+            <button type="submit" class="auth-btn" id="signupBtn" onclick="doSignup(event)">Create Account</button>
+        </form>
+        
+        <div class="auth-divider">or</div>
+        <button class="auth-guest" onclick="goGuest()">
+            <i class="fas fa-user-ninja" style="margin-right: 6px;"></i>Continue as Guest
+        </button>
+        
+        <div id="authMessage" class="auth-msg"></div>
+        
+        <div class="auth-footer">
+            <p>Created by <strong>Thembeni Manganye</strong></p>
+            <p>Luminux XD</p>
+        </div>
+    </div>
+
+    <!-- Forgot Password Card -->
+    <div class="auth-card forgot-card" id="forgotCard">
+        <button class="forgot-back" onclick="hideForgot()">
+            <i class="fas fa-arrow-left"></i> Back to login
+        </button>
+        
+        <div class="auth-logo" style="margin-bottom: 16px;">
+            <div class="auth-logo-img" style="width: 56px; height: 56px;">
+                <img src="https://lumi-ai.netlify.app/images/lumi.png" alt="Lumi AI" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:22px;font-weight:700;color:#60a5fa;\'>L</span>';">
+            </div>
+        </div>
+        
+        <h2 class="forgot-title">Reset Password</h2>
+        <p class="forgot-subtitle">Enter your email to receive a verification code</p>
+        
+        <!-- Step 1: Request Code -->
+        <div id="forgotStep1">
+            <form id="resetRequestForm" class="auth-form" onsubmit="return false;">
+                <input type="email" id="forgotEmail" name="email" class="auth-input" placeholder="Your account email" required autocomplete="email">
+                <button type="submit" class="auth-btn" id="forgotSendBtn" onclick="sendResetCode(event)">Send Code</button>
+            </form>
+        </div>
+        
+        <!-- Step 2: Verify & Reset -->
+        <div id="forgotStep2" style="display: none;">
+            <div class="forgot-info" id="forgotEmailDisplay"></div>
+            <form id="resetConfirmForm" class="auth-form" onsubmit="return false;">
+                <input type="text" id="forgotCode" class="auth-input" placeholder="6-digit code" required maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+                <input type="password" id="forgotNewPass" class="auth-input" placeholder="New password" required autocomplete="new-password">
+                <input type="password" id="forgotConfirmPass" class="auth-input" placeholder="Confirm new password" required autocomplete="new-password">
+                <button type="submit" class="auth-btn" id="forgotResetBtn" onclick="confirmReset(event)">Reset Password</button>
+            </form>
+        </div>
+        
+        <div id="forgotMessage" class="auth-msg"></div>
+    </div>
+
+    <script>
+        // === UI HELPERS ===
+        function msg(elId, text, type) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.textContent = text || '';
+            el.className = 'auth-msg' + (type ? ' ' + type : '');
+        }
+        
+        function loading(btnId, isLoading, text) {
+            const btn = document.getElementById(btnId);
+            if (!btn) return;
+            btn.disabled = isLoading;
+            btn.textContent = isLoading ? (text || 'Please wait...') : text;
+        }
+        
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.auth-tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            tabs[tab === 'login' ? 0 : 1].classList.add('active');
+            
+            document.getElementById('loginForm').style.display = tab === 'login' ? 'flex' : 'none';
+            document.getElementById('signupForm').style.display = tab === 'signup' ? 'flex' : 'none';
+            msg('authMessage', '');
+        }
+        
+        function showForgot() {
+            document.getElementById('authCard').style.display = 'none';
+            document.getElementById('forgotCard').classList.add('active');
+            msg('forgotMessage', '');
+            document.getElementById('forgotStep1').style.display = 'block';
+            document.getElementById('forgotStep2').style.display = 'none';
+            document.getElementById('forgotEmail').value = '';
+            document.getElementById('forgotCode').value = '';
+            document.getElementById('forgotNewPass').value = '';
+            document.getElementById('forgotConfirmPass').value = '';
+        }
+        
+        function hideForgot() {
+            document.getElementById('forgotCard').classList.remove('active');
+            document.getElementById('authCard').style.display = 'block';
+            msg('authMessage', '');
+        }
+        
+        // === PASSWORD HASH ===
+        async function sha256(str) {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        
+        // === LOGIN ===
+        async function doLogin(e) {
+            e.preventDefault();
+            const identifier = document.getElementById('loginIdentifier').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!identifier || !password) {
+                msg('authMessage', 'Fill in all fields', 'error');
+                return;
+            }
+            
+            loading('loginBtn', true, 'Logging in...');
+            
+            try {
+                const field = identifier.includes('@') ? 'email' : 'username';
+                const res = await fetch(
+                    `${SUPABASE_URL}/rest/v1/lx_users?${field}=eq.${encodeURIComponent(identifier)}&select=*`,
+                    {
+                        headers: {
+                            'apikey': SUPABASE_ANON_KEY,
+                            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                        }
+                    }
+                );
+                
+                const users = await res.json();
+                if (!users || users.length === 0) {
+                    msg('authMessage', 'User not found', 'error');
+                    return;
+                }
+                
+                const user = users[0];
+                const hash = await sha256(password);
+                
+                if (user.password_hash !== hash) {
+                    msg('authMessage', 'Wrong password', 'error');
+                    return;
+                }
+                
+                currentUser = {
+                    id: user.id,
+                    username: user.username,
+                    email: user.email,
+                    full_name: user.full_name || user.username,
+                    coins: user.coins || 100,
+                    points: user.points || 0,
+                    profilepic_img_base64: user.profilepic_img_base64 || null,
+                    created_at: user.created_at || new Date().toISOString()
+                };
+                
+                localStorage.setItem('luminux_user', JSON.stringify(currentUser));
+                isGuest = false;
+                
+                msg('authMessage', 'Success! Redirecting...', 'success');
+                setTimeout(() => window.location.href = 'ai', 600);
+                
+            } catch (err) {
+                console.error('Login error:', err);
+                msg('authMessage', 'Login failed. Try again.', 'error');
+            } finally {
+                loading('loginBtn', false, 'Login');
+            }
+        }
+        
+        // === SIGNUP ===
+        async function doSignup(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('signupFullName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+            const username = document.getElementById('signupUsername').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirm = document.getElementById('signupConfirmPassword').value;
+            
+            if (!fullName || !email || !username || !password || !confirm) {
+                msg('authMessage', 'Fill in all fields', 'error');
+                return;
+            }
+            if (password !== confirm) {
+                msg('authMessage', 'Passwords do not match', 'error');
+                return;
+            }
+            if (password.length < 6) {
+                msg('authMessage', 'Password must be 6+ characters', 'error');
+                return;
+            }
+            if (!email.includes('@')) {
+                msg('authMessage', 'Enter a valid email', 'error');
+                return;
+            }
+            
+            loading('signupBtn', true, 'Creating account...');
+            
+            try {
+                const checkRes = await fetch(
+                    `${SUPABASE_URL}/rest/v1/lx_users?or=(username.eq.${encodeURIComponent(username)},email.eq.${encodeURIComponent(email)})&select=id`,
+                    {
+                        headers: {
+                            'apikey': SUPABASE_ANON_KEY,
+                            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                        }
+                    }
+                );
+                const existing = await checkRes.json();
+                if (existing && existing.length > 0) {
+                    msg('authMessage', 'Username or email already taken', 'error');
+                    return;
+                }
+                
+                const hash = await sha256(password);
+                const newUser = {
+                    email,
+                    username,
+                    full_name: fullName,
+                    password_hash: hash,
+                    coins: 100,
+                    points: 0,
+                    profilepic_img_base64: null,
+                    created_at: new Date().toISOString()
+                };
+                
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/lx_users`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                        'Prefer': 'return=representation'
+                    },
+                    body: JSON.stringify(newUser)
+                });
+                
+                if (!res.ok) {
+                    const err = await res.text();
+                    throw new Error(err);
+                }
+                
+                const created = await res.json();
+                const user = created[0];
+                
+                currentUser = {
+                    id: user.id,
+                    username: user.username,
+                    email: user.email,
+                    full_name: user.full_name || user.username,
+                    coins: 100,
+                    points: 0,
+                    profilepic_img_base64: null,
+                    created_at: user.created_at
+                };
+                
+                localStorage.setItem('luminux_user', JSON.stringify(currentUser));
+                isGuest = false;
+                
+                msg('authMessage', 'Account created! Redirecting...', 'success');
+                setTimeout(() => window.location.href = 'ai', 800);
+                
+            } catch (err) {
+                console.error('Signup error:', err);
+                msg('authMessage', 'Registration failed. Try again.', 'error');
+            } finally {
+                loading('signupBtn', false, 'Create Account');
+            }
+        }
+        
+        // === GUEST ===
+        function goGuest() {
+            isGuest = true;
+            currentUser = null;
+            localStorage.setItem('lumi_guest_mode', 'true');
+            window.location.href = 'ai';
+        }
+        
+        // === FORGOT PASSWORD - EMAILJS sendForm PATTERN ===
+        let resetEmailCache = '';
+        
+        async function sendResetCode(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
+            
+            if (!email || !email.includes('@')) {
+                msg('forgotMessage', 'Enter a valid email', 'error');
+                return;
+            }
+            
+            loading('forgotSendBtn', true, 'Sending...');
+            
+            try {
+                const res = await fetch(
+                    `${SUPABASE_URL}/rest/v1/lx_users?email=eq.${encodeURIComponent(email)}&select=id,username,full_name,email,reset_attempts,last_reset_attempt_at`,
+                    {
+                        headers: {
+                            'apikey': SUPABASE_ANON_KEY,
+                            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                        }
+                    }
+                );
+                
+                const users = await res.json();
+                if (!users || users.length === 0) {
+                    msg('forgotMessage', 'No account found with this email', 'error');
+                    return;
+                }
+                
+                const user = users[0];
+                const now = new Date();
+                const lastAttempt = user.last_reset_attempt_at ? new Date(user.last_attempt_at) : null;
+                
+                if (lastAttempt && (user.reset_attempts || 0) >= 3) {
+                    const hoursSince = (now - lastAttempt) / (1000 * 60 * 60);
+                    if (hoursSince < 1) {
+                        msg('forgotMessage', 'Too many attempts. Wait 1 hour.', 'error');
+                        return;
+                    }
+                }
+                
+                const pin = Math.floor(100000 + Math.random() * 900000).toString();
+                const expiresAt = new Date(now.getTime() + 15 * 60 * 1000).toISOString();
+                const newAttempts = (!lastAttempt || (now - lastAttempt) > (1000 * 60 * 60)) 
+                    ? 1 
+                    : (user.reset_attempts || 0) + 1;
+                
+                const patchRes = await fetch(`${SUPABASE_URL}/rest/v1/lx_users?id=eq.${user.id}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                    },
+                    body: JSON.stringify({
+                        reset_pin: pin,
+                        reset_pin_expires_at: expiresAt,
+                        reset_attempts: newAttempts,
+                        last_reset_attempt_at: now.toISOString()
+                    })
+                });
+                
+                if (!patchRes.ok) throw new Error('Failed to generate code');
+                
+                await fetch(`${SUPABASE_URL}/rest/v1/lx_password_resets`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                        'Prefer': 'return=minimal'
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        requested_at: now.toISOString(),
+                        status: 'pending'
+                    })
+                });
+                
+                // EMAILJS sendForm pattern
+                const hiddenForm = document.createElement('form');
+                hiddenForm.style.display = 'none';
+                
+                const toNameInput = document.createElement('input');
+                toNameInput.name = 'to_name';
+                toNameInput.value = user.full_name || user.username || 'User';
+                hiddenForm.appendChild(toNameInput);
+                
+                const emailInput = document.createElement('input');
+                emailInput.name = 'email';
+                emailInput.value = email;
+                hiddenForm.appendChild(emailInput);
+                
+                const pinInput = document.createElement('input');
+                pinInput.name = 'pin';
+                pinInput.value = pin;
+                hiddenForm.appendChild(pinInput);
+                
+                document.body.appendChild(hiddenForm);
+                
+                await emailjs.sendForm('service_eyqi9ki', 'template_uc0Iafl', hiddenForm);
+                
+                document.body.removeChild(hiddenForm);
+                
+                resetEmailCache = email;
+                msg('forgotMessage', 'Code sent! Check your email.', 'success');
+                
+                document.getElementById('forgotStep1').style.display = 'none';
+                document.getElementById('forgotStep2').style.display = 'block';
+                document.getElementById('forgotEmailDisplay').textContent = `Code sent to ${email}`;
+                
+            } catch (err) {
+                console.error('Reset request error:', err);
+                msg('forgotMessage', err.message || 'Failed to send code', 'error');
+            } finally {
+                loading('forgotSendBtn', false, 'Send Code');
+            }
+        }
+        
+        async function confirmReset(e) {
+            e.preventDefault();
+            const code = document.getElementById('forgotCode').value.trim();
+            const newPass = document.getElementById('forgotNewPass').value;
+            const confirmPass = document.getElementById('forgotConfirmPass').value;
+            
+            if (!code || !newPass || !confirmPass) {
+                msg('forgotMessage', 'Fill in all fields', 'error');
+                return;
+            }
+            if (newPass !== confirmPass) {
+                msg('forgotMessage', 'Passwords do not match', 'error');
+                return;
+            }
+            if (newPass.length < 6) {
+                msg('forgotMessage', 'Password must be 6+ characters', 'error');
+                return;
+            }
+            
+            loading('forgotResetBtn', true, 'Resetting...');
+            
+            try {
+                const res = await fetch(
+                    `${SUPABASE_URL}/rest/v1/lx_users?email=eq.${encodeURIComponent(resetEmailCache)}&reset_pin=eq.${encodeURIComponent(code)}&select=id,reset_pin_expires_at`,
+                    {
+                        headers: {
+                            'apikey': SUPABASE_ANON_KEY,
+                            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                        }
+                    }
+                );
+                
+                const users = await res.json();
+                if (!users || users.length === 0) {
+                    msg('forgotMessage', 'Invalid code', 'error');
+                    return;
+                }
+                
+                const user = users[0];
+                const expiresAt = new Date(user.reset_pin_expires_at);
+                if (expiresAt < new Date()) {
+                    msg('forgotMessage', 'Code expired. Request a new one.', 'error');
+                    return;
+                }
+                
+                const hash = await sha256(newPass);
+                const patchRes = await fetch(`${SUPABASE_URL}/rest/v1/lx_users?id=eq.${user.id}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                    },
+                    body: JSON.stringify({
+                        password_hash: hash,
+                        reset_pin: null,
+                        reset_pin_expires_at: null,
+                        password_changed_at: new Date().toISOString()
+                    })
+                });
+                
+                if (!patchRes.ok) throw new Error('Failed to update password');
+                
+                await fetch(`${SUPABASE_URL}/rest/v1/lx_password_resets?email=eq.${encodeURIComponent(resetEmailCache)}&status=eq.pending`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                    },
+                    body: JSON.stringify({
+                        status: 'completed',
+                        completed_at: new Date().toISOString()
+                    })
+                });
+                
+                msg('forgotMessage', 'Password reset! Redirecting...', 'success');
+                setTimeout(() => {
+                    hideForgot();
+                    switchTab('login');
+                    document.getElementById('loginIdentifier').value = resetEmailCache;
+                }, 1500);
+                
+            } catch (err) {
+                console.error('Reset confirm error:', err);
+                msg('forgotMessage', 'Reset failed. Try again.', 'error');
+            } finally {
+                loading('forgotResetBtn', false, 'Reset Password');
+            }
+        }
+        
+        // === REDIRECT IF ALREADY LOGGED IN (v9.3 — fixed auto-login) ===
+        // BUG FIX: The old checkAuth() only checked the in-memory `currentUser`
+        // and `isGuest` variables — which are always undefined/false on a fresh
+        // page load. This meant auto-login NEVER worked; users always had to
+        // log in again.
+        //
+        // FIX: Now we read directly from localStorage where the session is
+        // persisted. If a valid user session OR guest mode is found, redirect
+        // to /ai (the clean URL — no .html extension) immediately.
+        function checkAuth() {
+            try {
+                // Check for a saved user session in localStorage
+                const savedUser = localStorage.getItem('luminux_user');
+                if (savedUser) {
+                    // Validate it's parseable JSON (corrupt data would crash)
+                    const parsed = JSON.parse(savedUser);
+                    if (parsed && (parsed.id || parsed.username || parsed.email)) {
+                        console.log('[AutoLogin] Active session found for:', parsed.username || parsed.email);
+                        // Update the in-memory variable so the rest of the
+                        // page knows the user is logged in (in case redirect
+                        // is delayed).
+                        currentUser = parsed;
+                        isGuest = false;
+                        // Redirect to the clean URL (/ai, not /ai.html)
+                        window.location.replace('ai');
+                        return;
+                    }
+                }
+
+                // Check for guest mode
+                if (localStorage.getItem('lumi_guest_mode') === 'true') {
+                    console.log('[AutoLogin] Guest mode active — redirecting to /ai');
+                    isGuest = true;
+                    window.location.replace('ai');
+                    return;
+                }
+
+                // Also check the in-memory variables (legacy path, in case
+                // the page set them earlier in this session).
+                if (currentUser || isGuest) {
+                    window.location.replace('ai');
+                    return;
+                }
+            } catch (err) {
+                console.warn('[AutoLogin] Error checking session:', err);
+                // If localStorage is corrupt, clear it so the user can log in fresh
+                try {
+                    localStorage.removeItem('luminux_user');
+                    localStorage.removeItem('lumi_guest_mode');
+                } catch {}
+            }
+        }
+        
+        // === PWA ===
+        let deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+        
+        async function registerSW() {
+            if (!('serviceWorker' in navigator)) return;
+            try {
+                await navigator.serviceWorker.register('/serviceworker.js', { scope: '/' });
+            } catch (e) {
+                console.error('SW failed:', e);
+            }
+        }
+        
+        // v9.3 — Run checkAuth() IMMEDIATELY (don't wait for DOMContentLoaded).
+        // This prevents the login page from flashing before the redirect.
+        // The function only reads localStorage, which is available synchronously.
+        checkAuth();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // checkAuth already ran above, but register the service worker here
+            registerSW();
+        });
+    </script>
+</body>
+</html>

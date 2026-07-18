@@ -1,0 +1,26 @@
+# robots.txt — Lumi AI
+# Allow all search engines to crawl the entire site.
+
+User-agent: *
+Allow: /
+Disallow: /js/
+Disallow: /serviceworker.js
+
+# Allow specific AI crawlers (helps with search engine indexing)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Sitemap location
+Sitemap: https://lumi-ai.netlify.app/sitemap.xml

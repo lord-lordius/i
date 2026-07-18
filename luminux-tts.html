@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luminux XD — Text to Audio</title>
+  <meta name="description" content="Convert text to natural-sounding speech with the Luminux XD TTS engine. 10 Lumi voices across US, UK, AU, Welsh, Spanish and Indian-English accents. Free, no signup." />
+  <link rel="icon" href="https://lumi-ai.netlify.app/images/luminux.png" type="image/png" />
+  <style>
+    /* =================================================================
+       Luminux XD — Text to Audio
+       Single-file HTML · dark glassmorphism · animated gradient orbs
+       ================================================================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0a1e;
+      --bg-soft: #1a1130;
+      --fg: #f1f5f9;
+      --fg-muted: #94a3b8;
+      --fg-dim: #64748b;
+      --border: rgba(168, 85, 247, 0.15);
+      --border-strong: rgba(168, 85, 247, 0.35);
+      --purple: #a855f7;
+      --pink: #ec4899;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --card: rgba(26, 17, 48, 0.6);
+      --card-solid: #1a1130;
+      --code-bg: #0b0817;
+      --shadow: 0 20px 60px -15px rgba(168, 85, 247, 0.4);
+      --shadow-sm: 0 8px 24px -8px rgba(0, 0, 0, 0.4);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --gradient: linear-gradient(120deg, #A855F7 0%, #EC4899 50%, #F59E0B 100%);
+      --gradient-soft: linear-gradient(120deg, rgba(168,85,247,0.15), rgba(236,72,153,0.15), rgba(245,158,11,0.15));
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      font-size: 15px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    code {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      background: rgba(168, 85, 247, 0.12);
+      padding: 0.1em 0.4em;
+      border-radius: 4px;
+      font-size: 0.9em;
+      word-break: break-all;
+      color: var(--pink);
+    }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 0 1rem; width: 100%; }
+    .hidden { display: none !important; }
+
+    /* ---------- Animated background orbs ---------- */
+    .bg-orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; animation: float 20s infinite ease-in-out; }
+    .orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, #a855f7, transparent 70%); top: -100px; left: -100px; }
+    .orb-2 { width: 600px; height: 600px; background: radial-gradient(circle, #ec4899, transparent 70%); top: 30%; right: -150px; animation-delay: -7s; }
+    .orb-3 { width: 450px; height: 450px; background: radial-gradient(circle, #f59e0b, transparent 70%); bottom: -100px; left: 30%; animation-delay: -14s; }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(50px, -30px) scale(1.1); }
+      66% { transform: translate(-30px, 50px) scale(0.95); }
+    }
+
+    .gradient-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(15, 10, 30, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 0.75rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+    .brand-logo { height: 36px; width: auto; }
+    .brand-text { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .nav-status {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.72rem; color: var(--fg-muted);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.3rem 0.7rem; border-radius: 999px; white-space: nowrap;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); animation: pulse 2s infinite; flex-shrink: 0; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; padding: 3rem 0 2.5rem; text-align: center; }
+    .hero-badge {
+      display: inline-block; padding: 0.4rem 0.9rem;
+      background: var(--gradient-soft); border: 1px solid var(--border-strong);
+      color: var(--purple); border-radius: 999px; font-size: 0.75rem; font-weight: 500; margin-bottom: 1.25rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; }
+    .hero .lead { color: var(--fg-muted); font-size: 1.05rem; margin-top: 1rem; padding: 0 0.5rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+    .hero-features { margin-top: 1.75rem; display: flex; gap: 0.75rem 1.5rem; justify-content: center; flex-wrap: wrap; font-size: 0.78rem; color: var(--fg-dim); }
+
+    /* ---------- Glass card ---------- */
+    .glass-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+      box-shadow: var(--shadow); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.6rem 1.2rem; border-radius: var(--radius-sm);
+      border: 1px solid transparent; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: all 0.18s; background: transparent;
+      font-family: inherit; white-space: nowrap;
+    }
+    .btn-primary { background: var(--gradient); color: white; box-shadow: 0 8px 24px -8px rgba(168, 85, 247, 0.6); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px -8px rgba(168, 85, 247, 0.8); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-glass { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.15); color: var(--fg); backdrop-filter: blur(8px); }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-2px); }
+    .btn-outline { border-color: var(--border-strong); color: var(--fg); }
+    .btn-outline:hover { background: rgba(168, 85, 247, 0.1); border-color: var(--purple); }
+    .btn-ghost { color: var(--fg-muted); }
+    .btn-ghost:hover { color: var(--fg); background: rgba(255, 255, 255, 0.05); }
+    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.75rem; }
+    .btn-danger { border-color: rgba(248, 113, 113, 0.4); color: #fca5a5; }
+    .btn-danger:hover { background: rgba(248, 113, 113, 0.1); }
+
+    /* ---------- Main ---------- */
+    .main { flex: 1; padding: 1rem 1rem 3rem; display: flex; flex-direction: column; gap: 2rem; }
+
+    /* ---------- TTS form ---------- */
+    .tts-card { padding: 1.75rem; }
+    .tts-card h2 { font-size: 1.3rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .form-group label { font-size: 0.78rem; font-weight: 600; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.04em; display: flex; justify-content: space-between; align-items: center; }
+    .char-count { font-size: 0.72rem; color: var(--fg-dim); font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+    textarea, select {
+      border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem; font-size: 0.95rem; font-family: inherit;
+      background: rgba(0, 0, 0, 0.25); color: var(--fg); width: 100%;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    textarea { min-height: 140px; resize: vertical; line-height: 1.6; }
+    textarea:focus, select:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2); }
+
+    .voice-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.25rem; }
+    .voice-chip {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 0.85rem; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: rgba(0, 0, 0, 0.2);
+      cursor: pointer; transition: all 0.15s; font-size: 0.82rem; font-weight: 500;
+      color: var(--fg-muted);
+    }
+    .voice-chip:hover { border-color: var(--pink); color: var(--fg); transform: translateY(-1px); }
+    .voice-chip.active { background: var(--gradient); color: white; border-color: transparent; box-shadow: 0 6px 18px -6px rgba(236, 72, 153, 0.5); }
+    .voice-chip .voice-flag { font-size: 1rem; }
+
+    .sample-texts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .sample-chip {
+      padding: 0.35rem 0.75rem; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(0, 0, 0, 0.2);
+      cursor: pointer; transition: all 0.15s; font-size: 0.75rem; color: var(--fg-muted);
+    }
+    .sample-chip:hover { border-color: var(--purple); color: var(--fg); background: rgba(168, 85, 247, 0.08); }
+
+    .action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .action-bar .btn-primary { flex: 1 1 auto; min-width: 200px; }
+
+    /* ---------- Result ---------- */
+    .result-card { padding: 1.5rem; }
+    .result-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+    .result-head h3 { font-size: 1.1rem; display: flex; align-items: center; gap: 0.4rem; }
+    .result-meta { font-size: 0.75rem; color: var(--fg-dim); }
+    .audio-player { width: 100%; margin-bottom: 1rem; }
+    .audio-player audio { width: 100%; }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .result-url-box {
+      margin-top: 1rem; padding: 0.75rem 0.9rem;
+      background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); font-family: ui-monospace, monospace;
+      font-size: 0.75rem; color: var(--purple); word-break: break-all; line-height: 1.5;
+    }
+
+    /* ---------- History ---------- */
+    .history-card { padding: 1.5rem; }
+    .history-card h3 { font-size: 1.05rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .history-list { display: flex; flex-direction: column; gap: 0.6rem; max-height: 400px; overflow-y: auto; }
+    .history-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: rgba(0, 0, 0, 0.2); transition: border-color 0.15s; cursor: pointer;
+    }
+    .history-item:hover { border-color: var(--border-strong); }
+    .history-item-text { flex: 1 1 auto; min-width: 0; }
+    .history-item-voice { font-size: 0.78rem; font-weight: 600; color: var(--pink); }
+    .history-item-preview { font-size: 0.78rem; color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .history-item-time { font-size: 0.68rem; color: var(--fg-dim); white-space: nowrap; }
+    .history-item-play { flex-shrink: 0; }
+    .history-empty { text-align: center; padding: 2rem 1rem; color: var(--fg-dim); font-size: 0.85rem; }
+
+    /* ---------- API docs ---------- */
+    .api-card { padding: 1.5rem; }
+    .api-card h3 { font-size: 1.05rem; margin-bottom: 1rem; }
+    .api-card h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--fg-dim); margin: 1rem 0 0.5rem; font-weight: 600; }
+    .code-block {
+      background: var(--code-bg); color: #e2e8f0;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 0.9rem; font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem; line-height: 1.6; overflow-x: auto; white-space: pre;
+    }
+    .endpoint-box { border: 1px solid var(--border); background: rgba(0, 0, 0, 0.2); border-radius: var(--radius-sm); padding: 0.8rem; margin-bottom: 0.75rem; }
+    .badges { display: flex; gap: 0.4rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; }
+    .badge-method { font-size: 0.62rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 4px; color: white; }
+    .badge-method.get { background: var(--emerald); }
+    .badge-method.post { background: var(--amber); }
+    .endpoint-params { font-size: 0.76rem; color: var(--fg-muted); margin-top: 0.35rem; }
+
+    /* ---------- Spinner ---------- */
+    .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ---------- Footer ---------- */
+    .footer { margin-top: auto; border-top: 1px solid var(--border); background: rgba(15, 10, 30, 0.6); backdrop-filter: blur(8px); padding: 2rem 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.82rem; color: var(--fg-muted); }
+    .footer-brand { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .footer-logo { height: 28px; }
+    .footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--fg); }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed; bottom: 1.5rem; left: 1rem; right: 1rem; max-width: 380px; margin: 0 auto;
+      background: var(--card-solid); color: var(--fg);
+      border: 1px solid var(--border-strong); padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm); font-size: 0.82rem;
+      box-shadow: var(--shadow); z-index: 200; text-align: center; font-weight: 500;
+    }
+    .toast.error { border-color: rgba(248, 113, 113, 0.5); color: #fca5a5; }
+    .toast.success { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+    .toast.show { display: block; animation: toastIn 0.25s ease; }
+    @keyframes toastIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 768px) {
+      .container { padding: 0 0.85rem; }
+      .tts-card { padding: 1.25rem; }
+      .result-card, .history-card, .api-card { padding: 1.1rem; }
+      .action-bar .btn-primary { flex: 1 1 100%; }
+      .voice-grid { gap: 0.4rem; }
+      .voice-chip { padding: 0.4rem 0.7rem; font-size: 0.78rem; }
+    }
+    @media (max-width: 480px) {
+      .hero { padding: 2rem 0 1.5rem; }
+      .voice-chip { flex: 1 1 calc(50% - 0.2rem); justify-content: center; }
+      .result-actions .btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Animated background ===== -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- ===== Nav ===== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="https://lumi-ai.netlify.app/images/luminux.png" alt="Luminux XD" class="brand-logo" onerror="this.style.display='none'" />
+        <span class="brand-text">Luminux <span class="gradient-text">XD</span></span>
+      </a>
+      <span class="nav-status"><span class="dot"></span> TTS engine online</span>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">🔊 Luminux XD TTS Engine</span>
+      <h1>Text to <span class="gradient-text">Audio</span></h1>
+      <p class="lead">
+        Convert any text into natural-sounding speech with the Luminux XD TTS engine.
+        10 Lumi voices across US, UK, AU, Welsh, Spanish and Indian-English accents.
+        Free, no signup, no API key.
+      </p>
+      <div class="hero-features">
+        <span>🎙️ 10 voices</span>
+        <span>🌐 6 accents</span>
+        <span>📥 Downloadable MP3</span>
+        <span>🔗 Shareable URL</span>
+        <span>📱 Mobile-friendly</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Main ===== -->
+  <main class="container main">
+    <!-- TTS form -->
+    <section class="glass-card tts-card">
+      <h2>✍️ <span class="gradient-text">Compose your audio</span></h2>
+
+      <!-- Voice picker -->
+      <div class="form-group">
+        <label>Voice <span class="char-count">tap to select</span></label>
+        <div class="voice-grid" id="voice-grid"></div>
+      </div>
+
+      <!-- Sample texts -->
+      <div class="form-group">
+        <label>Quick samples <span class="char-count">tap to fill</span></label>
+        <div class="sample-texts" id="sample-texts">
+          <button class="sample-chip" data-text="Hello from Luminux XD. I am Lumi, and I am here to help you create.">👋 Greeting</button>
+          <button class="sample-chip" data-text="The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs.">📝 Pangrams</button>
+          <button class="sample-chip" data-text="Welcome to the future of AI-powered creativity. Luminux XD brings you ten unique voices, each crafted to sound natural and expressive.">🚀 Intro</button>
+          <button class="sample-chip" data-text="In a world driven by innovation, every voice matters. Let yours be heard through Lumi.">💡 Inspiring</button>
+          <button class="sample-chip" data-text="Chapter one. The beginning of a wonderful journey into the realm of spoken words and digital storytelling.">📖 Story</button>
+        </div>
+      </div>
+
+      <!-- Text input -->
+      <div class="form-group">
+        <label for="text-input">Text to speak <span class="char-count" id="char-count">0 chars</span></label>
+        <textarea id="text-input" placeholder="Type or paste the text you want Lumi to speak…">Hello from Luminux XD. I am Lumi, and I am here to help you create.</textarea>
+      </div>
+
+      <!-- Action bar -->
+      <div class="action-bar">
+        <button id="generate-btn" class="btn btn-primary">
+          <span class="btn-text">🎙️ Generate Audio</span>
+        </button>
+        <button id="clear-btn" class="btn btn-outline">🗑️ Clear</button>
+        <button id="copy-curl-btn" class="btn btn-glass">📋 Copy cURL</button>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section id="result-section" class="glass-card result-card hidden">
+      <div class="result-head">
+        <h3>🔊 <span id="result-voice-name">Audio</span></h3>
+        <span class="result-meta" id="result-meta"></span>
+      </div>
+      <div class="audio-player">
+        <audio id="audio-player" controls></audio>
+      </div>
+      <div class="result-actions">
+        <a id="download-btn" class="btn btn-primary btn-sm" download>⬇️ Download MP3</a>
+        <button id="copy-url-btn" class="btn btn-outline btn-sm">📋 Copy URL</button>
+        <a id="open-btn" class="btn btn-outline btn-sm" target="_blank" rel="noreferrer">🔗 Open</a>
+        <button id="regenerate-btn" class="btn btn-glass btn-sm">🔄 Regenerate</button>
+      </div>
+      <div class="result-url-box" id="result-url"></div>
+    </section>
+
+    <!-- History -->
+    <section class="glass-card history-card">
+      <h3>
+        <span>📚 History</span>
+        <button id="clear-history-btn" class="btn btn-ghost btn-sm">🗑️ Clear all</button>
+      </h3>
+      <div class="history-list" id="history-list">
+        <div class="history-empty">No audio generated yet. Type some text above and hit <strong>Generate Audio</strong>.</div>
+      </div>
+    </section>
+
+    <!-- API docs -->
+    <section class="glass-card api-card">
+      <h3>📡 API Reference</h3>
+      <div class="endpoint-box">
+        <div class="badges">
+          <span class="badge-method get">GET</span>
+          <code>https://luminux-models.netlify.app/api/tts</code>
+        </div>
+        <p class="endpoint-params"><code>?voice=&lt;voice_id&gt;&amp;text=&lt;text&gt;</code></p>
+      </div>
+      <h4>Example</h4>
+      <pre class="code-block">curl "https://luminux-models.netlify.app/api/tts?voice=lumi-aria&text=Hello%20world"</pre>
+      <h4>Response</h4>
+      <pre class="code-block">{
+  "platform": "Luminux XD",
+  "model": "lumi-aria",
+  "model_name": "Lumi Aria",
+  "voice": "Lumi Aria",
+  "lxquery": "Hello world",
+  "timestamp": "2026-07-10T15:04:05.123Z",
+  "audio_url": "https://tmpfiles.org/dl/.../luminux-xyz.mp3",
+  "audio_mime": "audio/mpeg",
+  "audio_size": 19968,
+  "status": true,
+  "status_code": 200
+}</pre>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="https://lumi-ai.netlify.app/images/luminux.png" alt="Luminux XD" class="footer-logo" onerror="this.style.display='none'" />
+        <span>© <span id="year"></span> Luminux XD Cooperation · Lumi TTS</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://luminux-models.netlify.app">luminux-models.netlify.app</a>
+        <a href="https://luminux-models.netlify.app/api/models">/api/models</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Toast ===== -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // =================================================================
+    // Luminux XD — Text to Audio (single-file vanilla JS)
+    // =================================================================
+    (function () {
+      'use strict';
+
+      // ---------- Lumi voices ----------
+      const LUMI_VOICES = [
+        { id: 'lumi-aria',  name: 'Lumi Aria',  language: 'en-US', gender: 'female', flag: '🇺🇸' },
+        { id: 'lumi-bolt',  name: 'Lumi Bolt',  language: 'en-US', gender: 'male',   flag: '🇺🇸' },
+        { id: 'lumi-ember', name: 'Lumi Ember', language: 'en-GB', gender: 'female', flag: '🇬🇧' },
+        { id: 'lumi-cove',  name: 'Lumi Cove',  language: 'en-GB', gender: 'male',   flag: '🇬🇧' },
+        { id: 'lumi-skye',  name: 'Lumi Skye',  language: 'en-AU', gender: 'female', flag: '🇦🇺' },
+        { id: 'lumi-russ',  name: 'Lumi Russ',  language: 'en-AU', gender: 'male',   flag: '🇦🇺' },
+        { id: 'lumi-sage',  name: 'Lumi Sage',  language: 'en-US', gender: 'male',   flag: '🇺🇸' },
+        { id: 'lumi-nova',  name: 'Lumi Nova',  language: 'en-GB', gender: 'male',   flag: '🏴' },
+        { id: 'lumi-fern',  name: 'Lumi Fern',  language: 'es-ES', gender: 'female', flag: '🇪🇸' },
+        { id: 'lumi-ravi',  name: 'Lumi Ravi',  language: 'en-IN', gender: 'male',   flag: '🇮🇳' },
+      ];
+
+      const API_BASE = 'https://luminux-models.netlify.app';
+      const API_ENDPOINT = API_BASE + '/api/tts';
+      const HISTORY_KEY = 'luminux_tts_history';
+      const MAX_HISTORY = 20;
+
+      // ---------- State ----------
+      let selectedVoice = 'lumi-aria';
+      let lastResult = null;
+
+      // ---------- DOM ----------
+      const $ = (s) => document.querySelector(s);
+      const voiceGrid = $('#voice-grid');
+      const textInput = $('#text-input');
+      const charCount = $('#char-count');
+      const generateBtn = $('#generate-btn');
+      const clearBtn = $('#clear-btn');
+      const copyCurlBtn = $('#copy-curl-btn');
+      const resultSection = $('#result-section');
+      const resultVoiceName = $('#result-voice-name');
+      const resultMeta = $('#result-meta');
+      const audioPlayer = $('#audio-player');
+      const downloadBtn = $('#download-btn');
+      const copyUrlBtn = $('#copy-url-btn');
+      const openBtn = $('#open-btn');
+      const regenerateBtn = $('#regenerate-btn');
+      const resultUrl = $('#result-url');
+      const historyList = $('#history-list');
+      const clearHistoryBtn = $('#clear-history-btn');
+      const toast = $('#toast');
+
+      // ---------- Init ----------
+      function init() {
+        $('#year').textContent = new Date().getFullYear();
+        renderVoiceGrid();
+        loadHistory();
+        wireEvents();
+        updateCharCount();
+      }
+
+      // ---------- Render voice grid ----------
+      function renderVoiceGrid() {
+        voiceGrid.innerHTML = LUMI_VOICES.map(v =>
+          '<button class="voice-chip' + (v.id === selectedVoice ? ' active' : '') + '" data-voice="' + escAttr(v.id) + '" title="' + escAttr(v.name + ' · ' + v.language + ' · ' + v.gender) + '">' +
+            '<span class="voice-flag">' + v.flag + '</span>' +
+            '<span>' + escHtml(v.name) + '</span>' +
+          '</button>'
+        ).join('');
+        voiceGrid.querySelectorAll('.voice-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            selectedVoice = chip.getAttribute('data-voice');
+            voiceGrid.querySelectorAll('.voice-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+          });
+        });
+      }
+
+      // ---------- Generate audio ----------
+      async function generateAudio() {
+        const text = textInput.value.trim();
+        if (!text) { showToast('Please enter some text first', 'error'); return; }
+        if (text.length > 3000) { showToast('Text is too long (max 3000 chars)', 'error'); return; }
+
+        setLoading(true);
+        try {
+          const url = API_ENDPOINT + '?voice=' + encodeURIComponent(selectedVoice) + '&text=' + encodeURIComponent(text);
+          const res = await fetch(url, { method: 'GET' });
+          const data = await res.json();
+
+          if (data.status !== true || !data.audio_url) {
+            throw new Error(data.error || 'TTS engine returned no audio');
+          }
+
+          lastResult = {
+            voice: data.voice || selectedVoice,
+            voiceId: data.model || selectedVoice,
+            text: data.lxquery || text,
+            audioUrl: data.audio_url,
+            audioSize: data.audio_size || 0,
+            timestamp: data.timestamp || new Date().toISOString(),
+          };
+
+          showResult(lastResult);
+          addToHistory(lastResult);
+          showToast('Audio generated — ' + (lastResult.voice), 'success');
+        } catch (e) {
+          console.error('[TTS] generation error:', e);
+          showToast('Generation failed: ' + e.message, 'error');
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      // ---------- Show result ----------
+      function showResult(r) {
+        resultSection.classList.remove('hidden');
+        resultVoiceName.textContent = r.voice;
+        const sizeKb = r.audioSize ? Math.round(r.audioSize / 1024) + ' KB' : '';
+        const time = new Date(r.timestamp).toLocaleTimeString();
+        resultMeta.textContent = [sizeKb, 'MP3', time].filter(Boolean).join(' · ');
+        audioPlayer.src = r.audioUrl;
+        downloadBtn.href = r.audioUrl;
+        const fname = 'luminux-' + r.voiceId + '-' + Date.now() + '.mp3';
+        downloadBtn.setAttribute('download', fname);
+        openBtn.href = r.audioUrl;
+        resultUrl.textContent = r.audioUrl;
+        // Autoplay
+        try { audioPlayer.play().catch(() => {}); } catch {}
+        resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      // ---------- Loading state ----------
+      function setLoading(loading) {
+        generateBtn.disabled = loading;
+        generateBtn.querySelector('.btn-text').innerHTML = loading
+          ? '<span class="spinner"></span> Generating…'
+          : '🎙️ Generate Audio';
+      }
+
+      // ---------- Copy URL ----------
+      function copyUrl() {
+        if (!lastResult) { showToast('Generate audio first', 'error'); return; }
+        navigator.clipboard.writeText(lastResult.audioUrl).then(
+          () => showToast('Audio URL copied', 'success'),
+          () => showToast('Copy failed', 'error')
+        );
+      }
+
+      // ---------- Copy cURL ----------
+      function copyCurl() {
+        const text = textInput.value.trim() || 'Hello world';
+        const curl = 'curl "' + API_ENDPOINT + '?voice=' + encodeURIComponent(selectedVoice) + '&text=' + encodeURIComponent(text) + '"';
+        navigator.clipboard.writeText(curl).then(
+          () => showToast('cURL command copied', 'success'),
+          () => showToast('Copy failed', 'error')
+        );
+      }
+
+      // ---------- History ----------
+      function loadHistory() {
+        let items = [];
+        try { items = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch {}
+        renderHistory(items);
+      }
+
+      function getHistory() {
+        try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch { return []; }
+      }
+
+      function addToHistory(item) {
+        let items = getHistory();
+        items.unshift(item);
+        if (items.length > MAX_HISTORY) items = items.slice(0, MAX_HISTORY);
+        try { localStorage.setItem(HISTORY_KEY, JSON.stringify(items)); } catch {}
+        renderHistory(items);
+      }
+
+      function clearHistory() {
+        if (!confirm('Clear all history?')) return;
+        try { localStorage.removeItem(HISTORY_KEY); } catch {}
+        renderHistory([]);
+        showToast('History cleared', 'success');
+      }
+
+      function renderHistory(items) {
+        if (!items.length) {
+          historyList.innerHTML = '<div class="history-empty">No audio generated yet. Type some text above and hit <strong>Generate Audio</strong>.</div>';
+          return;
+        }
+        historyList.innerHTML = items.map((item, i) =>
+          '<div class="history-item" data-index="' + i + '">' +
+            '<div class="history-item-text">' +
+              '<div class="history-item-voice">🎙️ ' + escHtml(item.voice) + '</div>' +
+              '<div class="history-item-preview">' + escHtml(item.text) + '</div>' +
+            '</div>' +
+            '<div class="history-item-time">' + formatTime(item.timestamp) + '</div>' +
+            '<button class="btn btn-glass btn-sm history-item-play">▶ Play</button>' +
+          '</div>'
+        ).join('');
+        historyList.querySelectorAll('.history-item').forEach(el => {
+          el.addEventListener('click', () => {
+            const idx = parseInt(el.getAttribute('data-index'), 10);
+            const it = items[idx];
+            if (it) {
+              lastResult = it;
+              showResult(it);
+              // Also load the text + voice into the form for re-editing
+              textInput.value = it.text;
+              selectedVoice = it.voiceId;
+              updateCharCount();
+              voiceGrid.querySelectorAll('.voice-chip').forEach(c => {
+                c.classList.toggle('active', c.getAttribute('data-voice') === selectedVoice);
+              });
+            }
+          });
+        });
+      }
+
+      // ---------- Helpers ----------
+      function updateCharCount() {
+        const n = textInput.value.length;
+        charCount.textContent = n + ' char' + (n === 1 ? '' : 's');
+        charCount.style.color = n > 3000 ? '#fca5a5' : '';
+      }
+
+      function formatTime(iso) {
+        try {
+          const d = new Date(iso);
+          const now = new Date();
+          const diff = (now - d) / 1000;
+          if (diff < 60) return 'just now';
+          if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+          if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+          return d.toLocaleDateString();
+        } catch { return ''; }
+      }
+
+      function showToast(msg, type) {
+        toast.textContent = msg;
+        toast.className = 'toast show' + (type ? ' ' + type : '');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => { toast.className = 'toast hidden'; }, 2800);
+      }
+
+      function escHtml(s) {
+        if (s == null) return '';
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function escAttr(s) { return escHtml(s); }
+
+      // ---------- Wire events ----------
+      function wireEvents() {
+        textInput.addEventListener('input', updateCharCount);
+        generateBtn.addEventListener('click', generateAudio);
+        clearBtn.addEventListener('click', () => { textInput.value = ''; updateCharCount(); textInput.focus(); });
+        copyCurlBtn.addEventListener('click', copyCurl);
+        copyUrlBtn.addEventListener('click', copyUrl);
+        regenerateBtn.addEventListener('click', generateAudio);
+        clearHistoryBtn.addEventListener('click', clearHistory);
+
+        // Sample text chips
+        document.querySelectorAll('.sample-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            textInput.value = chip.getAttribute('data-text');
+            updateCharCount();
+            textInput.focus();
+          });
+        });
+
+        // Ctrl+Enter to generate
+        textInput.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            e.preventDefault();
+            generateAudio();
+          }
+        });
+      }
+
+      // ---------- Boot ----------
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

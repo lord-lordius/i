@@ -1,0 +1,22 @@
+# Netlify _redirects — Clean URLs for Lumi AI
+# Removes the .html extension from URLs so users see /ai instead of /ai.html
+# and / instead of /index.html.
+
+# Clean URL: /ai → serve /ai.html (but URL bar stays /ai)
+/ai              /ai.html        200
+/ai/             /ai.html        200
+
+# Clean URL: /index → serve /index.html
+/index           /index.html     200
+/index/          /index.html     200
+
+# Root → index.html (default behaviour, made explicit)
+/                /index.html     200
+
+# Legacy .html URLs — redirect to clean versions (so old links/bookmarks
+# don't break, but the URL bar shows the clean version).
+/ai.html         /ai             301
+/index.html      /               301
+
+# SPA fallback — any unmatched route falls back to index.html
+/*              /index.html     200

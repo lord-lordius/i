@@ -1,0 +1,64 @@
+# netlify.toml — Lumi AI configuration for Netlify
+# Performance, caching, and clean URL configuration.
+
+[build]
+  # The publish directory is the root of the project
+  publish = "."
+
+# ── Clean URLs ──
+# Netlify's "pretty URLs" feature removes the .html extension automatically.
+# Combined with _redirects above, this ensures /ai serves ai.html without
+# showing the .html in the URL bar.
+[build.processing]
+  skip_processing = false
+
+[build.processing.html]
+  pretty_urls = true
+
+# ── Caching headers for static assets ──
+# Long cache for immutable assets (1 year)
+[[headers]]
+  for = "/lumi.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Short cache for HTML (so users get updates quickly)
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/ai"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ── Security headers ──
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(self), geolocation=(self)"
+
+# ── Service worker — must not be cached (so updates reach users fast) ──
+[[headers]]
+  for = "/serviceworker.js"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
